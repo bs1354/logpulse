@@ -1,0 +1,55 @@
+.log-viewer {
+  padding: 8px 0 24px;
+
+  h1 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+
+  mat-form-field {
+    min-width: 180px;
+  }
+
+  .search-field {
+    flex: 1 1 220px;
+    min-width: 200px;
+  }
+}
+
+.table-wrap {
+  overflow: auto;
+  border-radius: 8px;
+}
+
+.log-table {
+  width: 100%;
+}
+
+.msg-cell {
+  max-width: 420px;
+  vertical-align: top;
+}
+
+.msg-line {
+  font-size: 13px;
+}
+
+.json-block {
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mat-sys-surface-container-highest) 90%, transparent);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: auto;
+  max-height: 280px;
+}

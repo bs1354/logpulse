@@ -1,0 +1,134 @@
+<div class="dashboard">
+  <div class="toolbar">
+    <h1>Operations overview</h1>
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="simulate()">
+        <mat-icon>bolt</mat-icon>
+        Simulate logs
+      </button>
+      <button mat-flat-button color="primary" type="button" (click)="runAiAnalysis()">
+        <mat-icon>psychology</mat-icon>
+        Run AI analysis
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (loading() && !stats()) {
+    <div class="loading">
+      <mat-spinner diameter="40" />
+    </div>
+  }
+
+  <div class="kpi-row">
+    <app-kpi-card
+      title="Total logs"
+      [value]="stats()?.total ?? '—'"
+      subtitle="In-memory store"
+      icon="storage"
+    />
+    <app-kpi-card
+      title="Error rate"
+      [value]="
+        stats() != null
+          ? (stats()!.recentErrorRate * 100).toFixed(1) + '%'
+          : '—'
+      "
+      subtitle="Recent window"
+      icon="error_outline"
+    />
+    <app-kpi-card
+      title="Active anomalies"
+      [value]="anomalySnap()?.anomalies?.length ?? '—'"
+      subtitle="Current snapshot"
+      icon="warning_amber"
+    />
+    <app-kpi-card
+      title="Risk score"
+      [value]="anomalySnap()?.riskScore ?? '—'"
+      subtitle="0–100 composite"
+      icon="speed"
+      [valueClass]="riskClass()"
+    />
+  </div>
+
+  <div class="charts">
+    <mat-card class="chart-card" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Errors / warns / info (1-min buckets)</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-wrap tall">
+          <canvas
+            baseChart
+            type="line"
+            [data]="lineChartData"
+            [options]="lineChartOptions"
+          ></canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="charts-row">
+      <mat-card class="chart-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>By severity</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas
+              baseChart
+              type="doughnut"
+              [data]="doughnutChartData"
+              [options]="doughnutChartOptions"
+            ></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card" appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>Volume by service (30 min)</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-wrap">
+            <canvas
+              baseChart
+              type="bar"
+              [data]="barChartData"
+              [options]="barChartOptions"
+            ></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <mat-card class="anomaly-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Recent anomalies</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (recentAnomalies().length === 0) {
+        <p class="muted">No anomalies in the current snapshot.</p>
+      } @else {
+        <mat-list>
+          @for (a of recentAnomalies(); track a.message + a.type) {
+            <mat-list-item>
+              <span matListItemTitle>{{ a.message }}</span>
+              <span matListItemLine class="meta">
+                {{ a.affectedService }} · window {{ a.windowMinutes }} min
+              </span>
+              <span matListItemMeta>
+                <app-severity-badge [level]="a.severity" />
+              </span>
+            </mat-list-item>
+          }
+        </mat-list>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,17 @@
+<mat-card class="kpi" appearance="outlined">
+  <mat-card-content>
+    <div class="kpi-header">
+      @if (icon()) {
+        <mat-icon class="kpi-icon">{{ icon() }}</mat-icon>
+      }
+      <span class="kpi-title">{{ title() }}</span>
+    </div>
+    <div class="kpi-value" [class]="valueClass()">{{ value() }}</div>
+    @if (subtitle()) {
+      <div class="kpi-sub">{{ subtitle() }}</div>
+    }
+    @if (trend()) {
+      <div class="kpi-trend">{{ trend() }}</div>
+    }
+  </mat-card-content>
+</mat-card>

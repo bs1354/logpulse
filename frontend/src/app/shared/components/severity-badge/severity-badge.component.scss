@@ -1,0 +1,36 @@
+.badge {
+  font-size: 12px;
+  min-height: 26px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+
+.sev-debug {
+  background: #9e9e9e !important;
+  color: #fff !important;
+}
+
+.sev-info {
+  background: #1976d2 !important;
+  color: #fff !important;
+}
+
+.sev-warn {
+  background: #f9a825 !important;
+  color: #1a1a1a !important;
+}
+
+.sev-error {
+  background: #e53935 !important;
+  color: #fff !important;
+}
+
+.sev-critical {
+  background: #6a1b1b !important;
+  color: #fff !important;
+}
+
+.sev-default {
+  background: #757575 !important;
+  color: #fff !important;
+}

@@ -1,0 +1,64 @@
+<div class="analysis">
+  <div class="head">
+    <h1>AI analysis &amp; anomalies</h1>
+    <button mat-stroked-button type="button" (click)="refresh()" [disabled]="loading()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (loading() && !report()) {
+    <p>Loading…</p>
+  }
+
+  @if (report(); as r) {
+    <mat-card class="summary-card" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Risk score</mat-card-title>
+        <mat-card-subtitle>{{ r.generatedAt }}</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="risk-row">
+          <span class="risk-num">{{ r.riskScore }}</span>
+          <span class="risk-max">/ 100</span>
+        </div>
+        <div class="risk-bar-wrap" [class]="riskBarClass()">
+          <mat-progress-bar mode="determinate" [value]="r.riskScore" />
+        </div>
+        <p class="summary-text">{{ r.summary }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <h2>Anomalies</h2>
+    <div class="anomaly-grid">
+      @for (a of r.anomalies; track a.message + a.type + a.affectedService) {
+        <mat-card class="anomaly-card" appearance="outlined">
+          <mat-card-header>
+            <div class="badges">
+              <span class="type-pill">{{ a.type }}</span>
+              <app-severity-badge [level]="a.severity" />
+            </div>
+            <mat-card-title class="card-title">{{ a.message }}</mat-card-title>
+            <mat-card-subtitle>{{ a.affectedService }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <dl class="meta">
+              <dt>Count</dt>
+              <dd>{{ a.count }}</dd>
+              <dt>Window</dt>
+              <dd>{{ a.windowMinutes }} min</dd>
+            </dl>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+
+    <h2>AI insight</h2>
+    <div class="terminal">
+      <pre>{{ r.aiInsight }}</pre>
+    </div>
+  }
+</div>
